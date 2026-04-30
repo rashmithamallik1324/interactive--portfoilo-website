@@ -4,7 +4,7 @@
 
 A modern, fully responsive personal portfolio website built with semantic **HTML5** and advanced **CSS3** — no frameworks, no build tools. It showcases professional identity, technical skills, and a curated project gallery, all wrapped in a polished dual-theme UI.
 
-![Desktop View](visual-documents/desktop-view.png)
+![Desktop View](screenshots/desktop-view.png)
 
 ---
 
@@ -34,7 +34,8 @@ The goal of this project was to produce a multi-section personal portfolio websi
 ```text
 TDA Task1/
 │
-├── index.html          # Single-file app — all HTML, CSS, and JS
+├── index.html          # HTML structure and JavaScript logic
+├── style.css           # External stylesheet for design and layout
 ├── README.md           # This documentation file
 └── images/             # All visual assets
     ├── rashmitha.jpg   # Profile photo displayed in the Hero section
@@ -86,7 +87,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - **"View Projects"** — scrolls to `#projects`
   - **"Resume ⬇"** — triggers a direct download of `resume.pdf`
 
-![Hero Section](visual-documents/hero-section.png)
+![Hero Section](screenshots/hero-section.png)
 
 ---
 
@@ -99,7 +100,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - An animated **progress bar** filled according to the percentage.
   - A one-line description.
 
-![Skills Section](visual-documents/skills-section.png)
+![Skills Section](screenshots/skills-section.png)
 
 | Skill | Proficiency |
 |---|---|
@@ -119,7 +120,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - **Two action links:** "Live Demo" and "Code" (GitHub).
 - Cards lift up (`translateY(-10px)`) with a shadow on hover.
 
-![Projects Section](visual-documents/project-section-view.png)
+![Projects Section](screenshots/project-section-view.png)
 
 | # | Project | Description |
 |---|---|---|
@@ -144,7 +145,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - Instagram → `instagram.com/midnight.void.x`
   - Telegram → `t.me/rashmithamallik`
 
-![Contact Section](visual-documents/contact-section.png)
+![Contact Section](screenshots/contact-section.png)
 
 ---
 
@@ -154,7 +155,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - Quick navigation links (About, Contact).
   - "Designed by Rashmitha © 2026" credit line.
 
-![Footer Section](visual-documents/footer-section.png)
+![Footer Section](screenshots/footer-section.png)
 
 ---
 
@@ -219,7 +220,8 @@ All content is wrapped in appropriate semantic elements for accessibility and SE
 ```
 
 ### CSS Architecture
-- **Embedded CSS** inside `<head><style>` — adheres to single-file project requirements.
+- **External Stylesheet** (`style.css`) — fully separates structure from presentation.
+- **CSS Selectors** — utilizes multiple selector types (element, class, ID, pseudo-class) for targeted styling.
 - **CSS Custom Properties** (`--variable`) for all colors and transitions — makes theming trivial.
 - **CSS Grid** — used for the hero two-column layout and card grids.
 - **Flexbox** — used for navigation, contact info row, social links, and footer.

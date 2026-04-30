@@ -1,0 +1,742 @@
+/* ==================================================
+   style.css – Rashmitha's Portfolio Website
+   External Stylesheet | TDA Task 1
+   ================================================== */
+
+/* --------------------------------------------------
+   1. Google Fonts Import
+   -------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --------------------------------------------------
+   2. CSS Variables (Color Scheme) & Reset
+   -------------------------------------------------- */
+
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Color scheme – Light Pink & Cream Theme (Default) */
+:root {
+    --bg-main: #fffaf0;                    /* Cream */
+    --bg-card: #ffffff;                    /* White cards */
+    --bg-alt: #ffe8ee;                     /* Light pink sections */
+    --text-main: #4a3b3c;
+    --text-muted: #8c7375;
+    --accent-primary: #e05c75;
+    --accent-secondary: #ff9eab;
+    --accent-gradient: linear-gradient(135deg, #e05c75 0%, #ffb3c1 100%);
+    --header-bg: rgba(255, 245, 242, 0.92);
+    --border-main: rgba(224, 92, 117, 0.2);
+    --border-light: rgba(224, 92, 117, 0.12);
+    --bg-element: rgba(224, 92, 117, 0.07);
+    --page-gradient: linear-gradient(160deg, #fffaf0 0%, #fff0f5 50%, #fde8ef 100%);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Rose Theme */
+:root.dark-mode {
+    --bg-main: #2a1f21;
+    --bg-card: #38292c;
+    --bg-alt: #312426;
+    --text-main: #fff0f5;
+    --text-muted: #c7b6b8;
+    --accent-primary: #ff6b81;
+    --accent-secondary: #ff9eab;
+    --accent-gradient: linear-gradient(135deg, #ff6b81 0%, #ff9eab 100%);
+    --header-bg: rgba(42, 31, 33, 0.92);
+    --border-main: rgba(255, 107, 129, 0.3);
+    --border-light: rgba(255, 107, 129, 0.15);
+    --bg-element: rgba(255, 107, 129, 0.1);
+    --page-gradient: linear-gradient(160deg, #2a1f21 0%, #31242a 50%, #2e1f25 100%);
+}
+
+/* --------------------------------------------------
+   3. Base / Global Styles  (element selectors)
+   -------------------------------------------------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--page-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Heading element selectors */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Anchor element selector */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Section element selector */
+section {
+    padding: 6rem 0;
+}
+
+/* --------------------------------------------------
+   4. Typography & Utilities  (class selectors)
+   -------------------------------------------------- */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --------------------------------------------------
+   5. Header & Navigation  (element + class + pseudo-class selectors)
+   -------------------------------------------------- */
+
+/* ID selector for header element */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-main);
+    transition: background-color 0.3s ease, border-bottom-color 0.3s ease;
+}
+
+.nav-container {
+    display: flex;                  /* Flexbox layout */
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+/* Class selector */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Element selector within nav */
+nav ul {
+    list-style: none;
+    display: flex;                  /* Flexbox layout */
+    gap: 2rem;
+}
+
+nav a {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* Pseudo-class selector – hover effect on nav links */
+nav a:hover {
+    color: var(--accent-primary);
+}
+
+/* Pseudo-element selector */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: var(--accent-gradient);
+    transition: var(--transition);
+}
+
+/* Hover effect with pseudo-element – underline animation */
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --------------------------------------------------
+   6. Hero / About Section  (ID + class selectors)
+   -------------------------------------------------- */
+
+/* ID selector */
+#about {
+    min-height: 100vh;
+    display: flex;                  /* Flexbox layout */
+    align-items: center;
+    padding-top: 80px;
+}
+
+.hero-content {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-text h2 {
+    font-size: 2rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;                  /* Flexbox layout */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+/* --------------------------------------------------
+   7. Buttons  (class selectors + pseudo-class hover)
+   -------------------------------------------------- */
+
+/* Class selector for button */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    background: var(--accent-gradient);
+    color: white;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Hover effect on primary button */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(224, 92, 117, 0.35);
+}
+
+/* Outline button variant – class selector */
+.btn-outline {
+    background: transparent;
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* Hover effect on outline button */
+.btn-outline:hover {
+    background: var(--accent-primary);
+    color: white;
+    box-shadow: 0 10px 20px rgba(224, 92, 117, 0.35);
+}
+
+/* --------------------------------------------------
+   8. Social Links  (class + pseudo-class selectors)
+   -------------------------------------------------- */
+
+.social-links {
+    display: flex;                  /* Flexbox layout */
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-element);
+    border: 1px solid var(--border-light);
+}
+
+/* Hover effect on social icons */
+.social-links a:hover {
+    color: var(--accent-primary);
+    background: var(--bg-card);
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(224, 92, 117, 0.25);
+}
+
+/* --------------------------------------------------
+   9. Hero Image  (class + pseudo-element + pseudo-class)
+   -------------------------------------------------- */
+
+.hero-image {
+    position: relative;
+    display: flex;                  /* Flexbox layout */
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    border: 8px solid var(--bg-card);
+    box-shadow: 0 20px 40px rgba(255, 107, 129, 0.15);
+    transition: var(--transition);
+    position: relative;
+    z-index: 2;
+}
+
+/* Hover effect on profile image */
+.hero-image img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 25px 50px rgba(255, 107, 129, 0.3);
+}
+
+/* Pseudo-element for decorative glow behind image */
+.hero-image::before {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #fffaf0 0%, #ff9eab 100%);
+    border-radius: 50%;
+    z-index: 1;
+    filter: blur(40px);
+    opacity: 0.7;
+}
+
+/* --------------------------------------------------
+   10. Skills Section  (ID + class selectors)
+   -------------------------------------------------- */
+
+/* ID selector */
+#skills {
+    background-color: var(--bg-alt);
+}
+
+/* CSS Grid for skills layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Class selector for skill card */
+.skill-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+}
+
+/* Hover effect on skill cards */
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(224, 92, 117, 0.5);
+    box-shadow: 0 10px 30px rgba(224, 92, 117, 0.2);
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.skill-header h3 {
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skill-header i {
+    font-size: 1.2rem;
+}
+
+/* Brand color selectors for tech icons */
+.skill-header i.fa-html5 {
+    color: #E34F26;
+}
+
+.skill-header i.fa-css3-alt {
+    color: #1572B6;
+}
+
+.skill-header i.fa-js {
+    color: #F7DF1E;
+}
+
+.skill-header i.fa-mobile-alt {
+    color: #10B981;
+}
+
+.skill-percent {
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.skill-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-element);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 10px;
+    position: relative;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --------------------------------------------------
+   11. Projects Section  (class selectors + hover effects)
+   -------------------------------------------------- */
+
+/* CSS Grid for projects layout */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover effect on project cards */
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(224, 92, 117, 0.5);
+    box-shadow: 0 10px 30px rgba(224, 92, 117, 0.2);
+}
+
+.project-img {
+    width: 100%;
+    height: 200px;
+    background: rgba(224, 92, 117, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--accent-primary);
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-info h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.project-link {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: var(--bg-element);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+/* Hover effect on project link buttons */
+.project-link:hover {
+    background: var(--accent-primary);
+    color: #ffffff;
+}
+
+.project-link i {
+    margin-right: 0.5rem;
+}
+
+/* --------------------------------------------------
+   12. Contact Section  (ID + class selectors)
+   -------------------------------------------------- */
+
+/* ID selector */
+#contact {
+    background-color: var(--bg-alt);
+}
+
+.contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 4rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-light);
+}
+
+.contact-info {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+    background: var(--bg-element);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.contact-item h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-item a {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+/* Hover effect on contact links */
+.contact-item a:hover {
+    color: var(--accent-primary);
+}
+
+/* --------------------------------------------------
+   13. Form Styles  (element selectors)
+   -------------------------------------------------- */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Element selector */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Element selectors for inputs */
+input, textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-main);
+    color: var(--text-main);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+/* Pseudo-class selector for focused form fields */
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(224, 92, 117, 0.15);
+}
+
+/* Attribute + type selector */
+button[type="submit"] {
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+/* --------------------------------------------------
+   14. Footer  (element + class selectors)
+   -------------------------------------------------- */
+
+footer {
+    background: var(--bg-main);
+    padding: 3rem 0;
+    border-top: 1px solid var(--border-light);
+    transition: background-color 0.3s ease;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.footer-link {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+/* Hover effect on footer links */
+.footer-link:hover {
+    color: var(--accent-primary);
+}
+
+.footer-credit {
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+.footer-credit i {
+    color: #e05c75;
+}
+
+/* --------------------------------------------------
+   15. Responsive Design  (media queries)
+   -------------------------------------------------- */
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+    /* Switch hero from grid to single column */
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text p {
+        margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .social-links a:hover {
+        transform: translateY(-3px);
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+
+    .hero-image img {
+        max-width: 300px;
+    }
+
+    .hero-image::before {
+        width: 320px;
+        height: 320px;
+    }
+
+    .contact-container {
+        padding: 2rem;
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+    /* Hide desktop nav on small screens */
+    nav ul {
+        display: none;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
