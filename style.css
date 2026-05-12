@@ -684,7 +684,6 @@ footer {
 
 /* Tablet breakpoint */
 @media (max-width: 900px) {
-    /* Switch hero from grid to single column */
     .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
@@ -722,7 +721,6 @@ footer {
 
 /* Mobile breakpoint */
 @media (max-width: 600px) {
-    /* Hide desktop nav on small screens */
     nav ul {
         display: none;
     }
@@ -738,5 +736,206 @@ footer {
     .skills-grid,
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------
+   16. JS-Driven Feature Styles
+   -------------------------------------------------- */
+
+/* --- Scroll Animations --- */
+.scroll-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Active Nav Link --- */
+nav a.active {
+    color: var(--accent-primary);
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+/* --- Scrolled Header Shadow --- */
+header.header-scrolled {
+    box-shadow: 0 4px 24px rgba(224, 92, 117, 0.15);
+}
+
+/* --- Typewriter Cursor --- */
+#typing-text::after {
+    content: '|';
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--accent-primary);
+    animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/* --- Form Validation Feedback --- */
+.field-error {
+    display: none;
+    color: #e05c75;
+    font-size: 0.82rem;
+    margin-top: 0.4rem;
+    padding-left: 0.2rem;
+}
+
+input.input-error,
+textarea.input-error {
+    border-color: #e05c75 !important;
+    box-shadow: 0 0 0 3px rgba(224, 92, 117, 0.2) !important;
+}
+
+/* --- Toast Notification --- */
+.toast {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transform: translateX(120%);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 360px;
+}
+
+.toast.toast-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-success {
+    background: #1a2e1c;
+    color: #6fcf97;
+    border: 1px solid rgba(111, 207, 151, 0.3);
+}
+
+.toast-error {
+    background: #2e1a1c;
+    color: #eb5757;
+    border: 1px solid rgba(235, 87, 87, 0.3);
+}
+
+.toast i {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* --- Back-to-Top Button --- */
+#back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 900;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(224, 92, 117, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(224, 92, 117, 0.5);
+}
+
+/* --- Hamburger Button (Mobile Nav) --- */
+#hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0.3rem;
+}
+
+#hamburger:hover {
+    color: var(--accent-primary);
+}
+
+/* Show hamburger & mobile nav on small screens */
+@media (max-width: 600px) {
+    #hamburger {
+        display: flex;
+        align-items: center;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-main);
+        padding: 1rem 0;
+        z-index: 999;
+    }
+
+    nav ul.mobile-open {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+    }
+
+    nav ul li a:hover {
+        background: var(--bg-element);
+    }
+
+    /* Hide the theme toggle li on mobile — it's inside the list */
+    nav ul li:last-child {
+        border-top: 1px solid var(--border-light);
+        padding-top: 0.5rem;
+        margin-top: 0.5rem;
     }
 }

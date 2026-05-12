@@ -48,7 +48,7 @@
             <div class="container hero-content">
                 <div class="hero-text">
                     <h1>Hi, I'm Rashmitha</h1>
-                    <h2>Web Developer</h2>
+                    <h2 id="typing-text">Web Developer</h2>
                     <p>I am a passionate web developer crafting beautiful, responsive, and user-centric websites. Highly focused on translating logical concepts into interactive customized digital experiences.</p>
                     
                     <div class="hero-actions">
@@ -182,7 +182,7 @@
 
                     </div>
                     
-                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('In a real app, this form would submit your message!');">
+                    <form id="contact-form" action="#" method="POST" novalidate>
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" name="name" required placeholder="John Doe">
@@ -228,41 +228,6 @@
         </div>
     </footer>
 
-    <script>
-        const themeToggle = document.getElementById('theme-toggle');
-        const icon = themeToggle.querySelector('i');
-        
-        let currentTheme = localStorage.getItem('theme');
-        if (!currentTheme) {
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                currentTheme = 'dark';
-            } else {
-                currentTheme = 'light';
-            }
-        }
-        
-        if (currentTheme === 'dark') {
-            document.documentElement.classList.add('dark-mode');
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        } else {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-
-        themeToggle.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark-mode');
-            
-            if (document.documentElement.classList.contains('dark-mode')) {
-                localStorage.setItem('theme', 'dark');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                localStorage.setItem('theme', 'light');
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
