@@ -4,7 +4,7 @@
 
 A modern, fully responsive personal portfolio website built with semantic **HTML5** and advanced **CSS3** — no frameworks, no build tools. It showcases professional identity, technical skills, and a curated project gallery, all wrapped in a polished dual-theme UI.
 
-![Desktop View](screenshots/desktop-view.png)
+![Desktop View](visual-Documents/desktop-view.png)
 
 ---
 
@@ -34,14 +34,28 @@ The goal of this project was to produce a multi-section personal portfolio websi
 ```text
 TDA Task1/
 │
-├── index.html          # HTML structure and JavaScript logic
-├── style.css           # External stylesheet for design and layout
-├── README.md           # This documentation file
-└── images/             # All visual assets
-    ├── rashmitha.jpg   # Profile photo displayed in the Hero section
-    ├── project1.png    # Thumbnail for "E-Commerce Frontend" project card
-    ├── project2.png    # Thumbnail for "Task Manager" project card
-    └── project3.png    # Thumbnail for "Portfolio Website" project card
+├── index.html              # Semantic HTML5 structure
+├── style.css               # External stylesheet – design, layout & themes
+├── script.js               # External JavaScript – all interactivity
+├── README.md               # This documentation file
+├── images/                 # Site asset images
+│   ├── rashmitha.jpg       # Profile photo (Hero section)
+│   ├── project1.png        # Thumbnail – E-Commerce Frontend
+│   ├── project2.png        # Thumbnail – Task Manager
+│   └── project3.png        # Thumbnail – Portfolio Website
+├── screenshots/            # Legacy screenshot folder (kept for history)
+└── visual-Documents/       # Current visual documentation
+    ├── desktop-view.png
+    ├── hero-section.png
+    ├── about-section-view.png
+    ├── skills-section.png
+    ├── project-section-view.png
+    ├── project-grid.png
+    ├── contact-section.png
+    ├── footer-section.png
+    ├── light mode.png
+    ├── Dark mode.png
+    └── table-view.png
 ```
 
 > **Note:** `resume.pdf` should be placed in the root `TDA Task1/` directory to enable the Resume download button.
@@ -54,7 +68,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
 
 1. **Download / Clone** the project folder to your local machine.
 2. Confirm the following files exist:
-   - `index.html`
+   - `index.html`, `style.css`, `script.js`
    - `README.md`
    - `images/rashmitha.jpg`
    - `images/project1.png`, `project2.png`, `project3.png`
@@ -87,7 +101,12 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - **"View Projects"** — scrolls to `#projects`
   - **"Resume ⬇"** — triggers a direct download of `resume.pdf`
 
-![Hero Section](screenshots/hero-section.png)
+![Hero Section](visual-Documents/hero-section.png)
+
+| Theme | Preview |
+|---|---|
+| 🌸 Light Mode | ![Light Mode](visual-Documents/light%20mode.png) |
+| 🌙 Dark Mode  | ![Dark Mode](visual-Documents/Dark%20mode.png)  |
 
 ---
 
@@ -100,7 +119,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - An animated **progress bar** filled according to the percentage.
   - A one-line description.
 
-![Skills Section](screenshots/skills-section.png)
+![Skills Section](visual-Documents/skills-section.png)
 
 | Skill | Proficiency |
 |---|---|
@@ -120,7 +139,9 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - **Two action links:** "Live Demo" and "Code" (GitHub).
 - Cards lift up (`translateY(-10px)`) with a shadow on hover.
 
-![Projects Section](screenshots/project-section-view.png)
+![Projects Section](visual-Documents/project-section-view.png)
+
+![Project Grid Close-up](visual-Documents/project-grid.png)
 
 | # | Project | Description |
 |---|---|---|
@@ -145,7 +166,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - Instagram → `instagram.com/midnight.void.x`
   - Telegram → `t.me/rashmithamallik`
 
-![Contact Section](screenshots/contact-section.png)
+![Contact Section](visual-Documents/contact-section.png)
 
 ---
 
@@ -155,7 +176,7 @@ This project requires **zero dependencies, zero build steps, and zero server set
   - Quick navigation links (About, Contact).
   - "Designed by Rashmitha © 2026" credit line.
 
-![Footer Section](screenshots/footer-section.png)
+![Footer Section](visual-Documents/footer-section.png)
 
 ---
 
@@ -228,14 +249,23 @@ All content is wrapped in appropriate semantic elements for accessibility and SE
 - **`backdrop-filter: blur()`** — frosted-glass header effect.
 - **`@media` queries** — responsive breakpoints at 900px and 600px.
 
-### JavaScript
-A small inline `<script>` block (no external JS file) manages the theme:
+### JavaScript (`script.js`)
+All interactivity lives in an **external `script.js`** file linked at the bottom of `<body>`. It is organised into 10 named, reusable functions:
 
-```javascript
-// On page load: reads saved preference from localStorage
-// Falls back to system preference via matchMedia('prefers-color-scheme: dark')
-// On click: toggles .dark-mode on <html>, saves preference, swaps sun/moon icon
-```
+| Function | Feature |
+|---|---|
+| `initTheme()` | Dark/Light toggle — reads `localStorage`, falls back to `prefers-color-scheme` |
+| `initContactForm()` | Real-time per-field validation + submit handling with toast feedback |
+| `showToast()` | Animated slide-in success / error notification |
+| `initScrollAnimations()` | `IntersectionObserver` fade-in for cards & sections on scroll |
+| `initSkillBars()` | Animates progress bars from 0 → target % when scrolled into view |
+| `initBackToTop()` | Floating ↑ button — appears after 400 px of scroll |
+| `initActiveNav()` | Highlights the nav link matching the current visible section |
+| `initMobileNav()` | Hamburger ☰ button + slide-down menu on ≤ 600 px screens |
+| `initTypingEffect()` | Cycles through role titles with a blinking cursor on the hero |
+| `initHeaderScroll()` | Adds a shadow to the fixed header once the user scrolls past 10 px |
+
+![Table View](visual-Documents/table-view.png)
 
 ### External CDN Dependencies
 | Library | Purpose | CDN |
@@ -251,7 +281,7 @@ A small inline `<script>` block (no external JS file) manages the theme:
 |---|---|
 | > 900px | Full two-column hero (text + image side-by-side) |
 | ≤ 900px | Single-column hero (image stacks below text, text centered) |
-| ≤ 600px | Navigation links hidden (mobile-friendly hidden nav) |
+| ≤ 600px | Hamburger ☰ menu replaces nav links; single-column grids |
 
 ---
 
@@ -264,19 +294,26 @@ A small inline `<script>` block (no external JS file) manages the theme:
 ### 2. Responsive Layout
 - ✅ Tested using Chrome DevTools Device Toolbar across phone (~375px), tablet (~768px), and desktop (1440px) breakpoints.
 - ✅ Hero switches to single-column and text re-centers correctly at ≤ 900px.
-- ✅ Nav hides at ≤ 600px to prevent overflow on small screens.
+- ✅ Hamburger ☰ button appears at ≤ 600px; clicking it opens the slide-down mobile menu.
 
 ### 3. Form Validation
-- ✅ Submitting an empty form shows native browser validation prompts on required fields.
-- ✅ Entering an invalid email format in the email field triggers browser type validation.
-- ✅ A successful submission (all fields filled) triggers a confirmation `alert()` without page reload (`event.preventDefault()`).
+- ✅ Empty-field submission shows inline error messages per field (JS-driven `setFieldError()`).
+- ✅ Email field rejects addresses missing `@` or a domain.
+- ✅ Message field rejects input shorter than 10 characters.
+- ✅ Errors clear in real-time as the user corrects each field.
+- ✅ Successful submission shows an animated green toast notification (`showToast()`).
 
 ### 4. Dark/Light Theme
 - ✅ Toggle button switches theme instantly.
 - ✅ Preference is saved in `localStorage` and persists across page refreshes.
 - ✅ Falls back to system `prefers-color-scheme` on first visit.
 
-### 5. External Links
+### 5. JavaScript Interactive Features
+- ✅ Skill bars animate from 0 → target width when scrolled into view.
+- ✅ Cards and sections fade in smoothly on scroll (IntersectionObserver).
+- ✅ Back-to-top button appears after scrolling 400 px and smooth-scrolls to top.
+- ✅ Active nav link highlights as each section enters the viewport.
+- ✅ Typewriter effect cycles through role titles with blinking cursor.
 - ✅ LinkedIn profile link opens in a new tab.
 - ✅ GitHub profile link opens in a new tab.
 - ✅ Resume button triggers a file download (`download` attribute on `<a>`).
